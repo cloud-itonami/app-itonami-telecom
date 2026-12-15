@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-telecom-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTelecom",
+  "ontologySha256": "e44f603cd7337ec8a4b57468f3fb194de345e8e3239d3b5afc0f7fcee56c33e3",
+  "ontologyMetadataSha256": "bc295990dba0792501d7d9e45c62052b31d1eb2dad20314afa59d729e744eb95",
+  "sdkTreeSha256": "55d7e7c7c0e0705f256273d494f635c1149533fd095c4e6a40e119fb9f983406",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4566c302a2fb643f4c2ec11f2df1f3006cc8a427d6759ed840874f874350ee25"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f02ec753abea45ea3a33264100d73e6ee9cdb0a3175e7dd362bd610637b0d834"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e43a6ad3926a75d7d53d04fded2473f3bc78c8a05947980abd4ce268f59a0b93"
+    },
+    {
+      "path": "sdk/ontology/actions/activateSimCard.ts",
+      "sha256": "c301d723c29f63e97344238b30686eef935f4cab1d78a907c970fa8fd113b042"
+    },
+    {
+      "path": "sdk/ontology/actions/allocateNetworkResource.ts",
+      "sha256": "69efb44deac8d69fb9635c7894041f3dfb98244ac88963ad332f5f049c2d0992"
+    },
+    {
+      "path": "sdk/ontology/actions/completeProvisioningTask.ts",
+      "sha256": "4066f8b7fa3e4806761c7c165dd47d86bf730e7d673df11f757683dc9751cd27"
+    },
+    {
+      "path": "sdk/ontology/actions/onboardSubscriber.ts",
+      "sha256": "518ad2e219c7d40029b010e63a0c5a49dae2c02d0f1997b65ed39eeb5d789124"
+    },
+    {
+      "path": "sdk/ontology/actions/submitServiceOrder.ts",
+      "sha256": "3cd6212d1162cf822b265de304a4d830ea55ef7bb5c468a0397891600e3f907f"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCustodyChain.ts",
+      "sha256": "1b6ef98f65b33830a72cff4830c2fdb739ae6a12966b180f8d752a22d58ea5c8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6722b10c8449c8080dba102cde9224c7dc97d798ca86250454d7b5cb2df0307a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a803f4f5b1c0d299f5ec0b5500b14e80fad987241617b06410f8042e389c9c66"
+    },
+    {
+      "path": "sdk/ontology/objects/CustodyRecord.ts",
+      "sha256": "0992addb3d6ff7dea2d281ada2ea2a7b12f408c86fcd62292dbce8324f277c45"
+    },
+    {
+      "path": "sdk/ontology/objects/NetworkResource.ts",
+      "sha256": "eafc82fcd3b067974d79e5cc2aa6e5bba76e1169927bb6563b79ddf6e11b0114"
+    },
+    {
+      "path": "sdk/ontology/objects/ProvisioningTask.ts",
+      "sha256": "9390e6b99283206309a8ef13b6085c0b9adfacedbf2040dc758d3a361ff4459c"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceOrder.ts",
+      "sha256": "0b179f406cf965e371bce39badc262e172b2eb9a9de66de85a6ed68a63429963"
+    },
+    {
+      "path": "sdk/ontology/objects/SimCard.ts",
+      "sha256": "9080ef6c303f21d2faaeb55196c4f944dab859042864ddf84dc6c922512d79be"
+    },
+    {
+      "path": "sdk/ontology/objects/Subscriber.ts",
+      "sha256": "389a0d87e5a8741551ebc11b285baae8260e4590f78d76170f46ed20a07670a6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
