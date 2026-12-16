@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SimCard } from './SimCard.js';
-import type { ServiceOrder } from './ServiceOrder.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +19,42 @@ import type {
 
 export namespace Subscriber {
   export type PropertyKeys =
+    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creditScore'
+    | 'creditBalance'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'familyName'
-    | 'givenName'
     | 'governanceStatus'
-    | 'isActive'
-    | 'piiHash'
+    | 'iccid'
+    | 'msisdn'
+    | 'ontologyVerificationState'
+    | 'planTier'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly simCards: SimCard.ObjectSet;
-    readonly subscriber: $SingleLinkAccessor<ServiceOrder>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveStatus'
+     */
+    readonly activeStatus: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,9 +64,9 @@ export namespace Subscriber {
     /**
      *   property status: active
      *
-     *   display name: 'CreditScore'
+     *   display name: 'CreditBalance'
      */
-    readonly creditScore: $PropType['integer'] | undefined;
+    readonly creditBalance: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +88,45 @@ export namespace Subscriber {
     /**
      *   property status: active
      *
-     *   display name: 'FamilyName'
-     */
-    readonly familyName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GivenName'
-     */
-    readonly givenName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'Iccid'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly iccid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PiiHash'
+     *   display name: 'Msisdn'
      */
-    readonly piiHash: $PropType['string'] | undefined;
+    readonly msisdn: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlanTier'
+     */
+    readonly planTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +169,7 @@ export interface Subscriber extends $ObjectTypeDefinition {
     strictProps: Subscriber.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Subscriber';
-    description: 'An individual or entity contracted for telecommunications services under eTOM Customer Management.';
+    description: 'A telecom subscriber registered in the eTOM Customer domain, representing an individual or entity with active service entitlements.';
     displayName: 'Subscriber';
     icon: {
       type: 'blueprint';
@@ -155,19 +178,32 @@ export interface Subscriber extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       simCards: $ObjectMetadata.Link<SimCard, true>;
-      subscriber: $ObjectMetadata.Link<ServiceOrder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveStatus'
+       */
+      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +213,9 @@ export interface Subscriber extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreditScore'
+       *   display name: 'CreditBalance'
        */
-      creditScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      creditBalance: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +237,45 @@ export interface Subscriber extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FamilyName'
-       */
-      familyName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GivenName'
-       */
-      givenName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'Iccid'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      iccid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PiiHash'
+       *   display name: 'Msisdn'
        */
-      piiHash: $PropertyDef<'string', 'nullable', 'single'>;
+      msisdn: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlanTier'
+       */
+      planTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

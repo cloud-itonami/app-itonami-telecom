@@ -17,24 +17,32 @@ import type {
 
 export namespace CustodyRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'extractionTimestamp'
     | 'governanceStatus'
     | 'isVerified'
-    | 'sourceCommit'
-    | 'sourceRepository'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceSystem'
+    | 'targetSystem'
+    | 'transferTimestamp'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verifiedTimestamp';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveredTasks: ProvisioningTask.ObjectSet;
+    readonly trackedTasks: ProvisioningTask.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +70,6 @@ export namespace CustodyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExtractionTimestamp'
-     */
-    readonly extractionTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -80,15 +82,33 @@ export namespace CustodyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SourceCommit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceCommit: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceRepository'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceRepository: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceSystem'
+     */
+    readonly sourceSystem: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSystem'
+     */
+    readonly targetSystem: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransferTimestamp'
+     */
+    readonly transferTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace CustodyRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedTimestamp'
-     */
-    readonly verifiedTimestamp: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
     strictProps: CustodyRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CustodyRecord';
-    description: 'An immutable record of data provenance and custody chain for migration and compliance verification.';
+    description: 'An immutable custody chain entry recording the provenance and transfer of a telecom artifact between systems.';
     displayName: 'Custody Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredTasks: $ObjectMetadata.Link<ProvisioningTask, true>;
+      trackedTasks: $ObjectMetadata.Link<ProvisioningTask, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +205,6 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtractionTimestamp'
-       */
-      extractionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,15 +217,33 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceCommit'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceCommit: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceRepository'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceRepository: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceSystem'
+       */
+      sourceSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSystem'
+       */
+      targetSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransferTimestamp'
+       */
+      transferTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedTimestamp'
-       */
-      verifiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.CustodyRecord';
     status: 'ACTIVE';

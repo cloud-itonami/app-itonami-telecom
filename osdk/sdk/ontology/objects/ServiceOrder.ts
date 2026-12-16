@@ -1,8 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Subscriber } from './Subscriber.js';
-import type { NetworkResource } from './NetworkResource.js';
 import type { ProvisioningTask } from './ProvisioningTask.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,33 +17,39 @@ import type {
 
 export namespace ServiceOrder {
   export type PropertyKeys =
-    | 'completedTimestamp'
+    | 'canonicalTargetId'
+    | 'completionTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isFulfilled'
+    | 'ontologyVerificationState'
     | 'orderType'
-    | 'priority'
-    | 'requestedService'
-    | 'submittedTimestamp'
+    | 'priorityLevel'
+    | 'repositoryAnchorId'
+    | 'requestedTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly requiredResources: NetworkResource.ObjectSet;
-    readonly serviceOrder: $SingleLinkAccessor<ProvisioningTask>;
-    readonly serviceOrders: Subscriber.ObjectSet;
+    readonly provisioningTasks: ProvisioningTask.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletionTimestamp'
+     */
+    readonly completionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +89,33 @@ export namespace ServiceOrder {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OrderType'
      */
     readonly orderType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'PriorityLevel'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly priorityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedService'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedService: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedTimestamp'
+     *   display name: 'RequestedTimestamp'
      */
-    readonly submittedTimestamp: $PropType['timestamp'] | undefined;
+    readonly requestedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +158,7 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
     strictProps: ServiceOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceOrder';
-    description: 'A provisioning order that tracks the lifecycle of a service request from submission to completion.';
+    description: 'A service order representing a customer request for telecom service activation, modification, or termination.';
     displayName: 'Service Order';
     icon: {
       type: 'blueprint';
@@ -157,15 +167,13 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requiredResources: $ObjectMetadata.Link<NetworkResource, true>;
-      serviceOrder: $ObjectMetadata.Link<ProvisioningTask, false>;
-      serviceOrders: $ObjectMetadata.Link<Subscriber, true>;
+      provisioningTasks: $ObjectMetadata.Link<ProvisioningTask, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +182,15 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      completedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletionTimestamp'
+       */
+      completionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +230,33 @@ export interface ServiceOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OrderType'
        */
       orderType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'PriorityLevel'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedService'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedService: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedTimestamp'
+       *   display name: 'RequestedTimestamp'
        */
-      submittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      requestedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

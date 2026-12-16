@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-telecom")
   (:iri-base "https://itonami.cloud/ns/telecom-provisioning#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :telecom-provisioning/Subscriber
     (:extends [:kotoba/Resource])
-    (:implements [:telecom-provisioning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :telecom-provisioning/entityId)
-    (:required [:telecom-provisioning/entityId :telecom-provisioning/givenName :telecom-provisioning/familyName :telecom-provisioning/registrationTimestamp :telecom-provisioning/piiHash :telecom-provisioning/creditScore :telecom-provisioning/isActive])
-    (:invariant "piiHash must be non-null and givenName/familyName must not contain raw PII.")
-    (:meaning "Governs the identity and PII boundary for subscriber records, ensuring hashed storage and access control."))
+    (:required [:telecom-provisioning/entityId :telecom-provisioning/msisdn :telecom-provisioning/iccid :telecom-provisioning/registrationTimestamp :telecom-provisioning/activeStatus :telecom-provisioning/planTier :telecom-provisioning/creditBalance])
+    (:invariant "A subscriber must have at least one active SIM card to maintain activeStatus=true.")
+    (:meaning "Governs the state transitions of a subscriber from onboarding through active service to termination."))
 
   (class :telecom-provisioning/SimCard
     (:extends [:kotoba/Resource])
-    (:implements [:telecom-provisioning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :telecom-provisioning/entityId)
-    (:required [:telecom-provisioning/entityId :telecom-provisioning/iccid :telecom-provisioning/imsi :telecom-provisioning/activationTimestamp :telecom-provisioning/msisdn :telecom-provisioning/isActivated])
-    (:invariant "activationTimestamp must be null when isActivated is false; msisdn must be unique across all SimCards.")
-    (:meaning "Manages the state machine of SIM card activation from issuance through active to deactivated states."))
-
-  (class :telecom-provisioning/ServiceOrder
-    (:extends [:kotoba/Resource])
-    (:implements [:telecom-provisioning/DomainGovernedArtifact])
-    (:primary-key :telecom-provisioning/entityId)
-    (:required [:telecom-provisioning/entityId :telecom-provisioning/orderType :telecom-provisioning/requestedService :telecom-provisioning/submittedTimestamp :telecom-provisioning/completedTimestamp :telecom-provisioning/priority :telecom-provisioning/isFulfilled])
-    (:invariant "completedTimestamp must be null when isFulfilled is false; priority must be between 1 and 10.")
-    (:meaning "Tracks the end-to-end fulfillment state of a service order from submission through resource allocation to completion."))
+    (:required [:telecom-provisioning/entityId :telecom-provisioning/iccid :telecom-provisioning/imsi :telecom-provisioning/activationTimestamp :telecom-provisioning/isActive :telecom-provisioning/batchId])
+    (:invariant "allocatedUnits must never exceed capacityUnits for any NetworkResource.")
+    (:meaning "Enforces capacity constraints when allocating network resources to provisioning tasks."))
 
   (class :telecom-provisioning/NetworkResource
     (:extends [:kotoba/Resource])
-    (:implements [:telecom-provisioning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :telecom-provisioning/entityId)
-    (:required [:telecom-provisioning/entityId :telecom-provisioning/resourceType :telecom-provisioning/locationCode :telecom-provisioning/capacityUnits :telecom-provisioning/allocatedUnits :telecom-provisioning/commissionedTimestamp :telecom-provisioning/isOperational])
-    (:invariant "allocatedUnits must be less than or equal to capacityUnits; isOperational must be true before allocation.")
-    (:meaning "Enforces that network resource allocations never exceed physical or logical capacity limits."))
+    (:required [:telecom-provisioning/entityId :telecom-provisioning/resourceType :telecom-provisioning/capacityUnits :telecom-provisioning/allocatedUnits :telecom-provisioning/lastAllocationTimestamp :telecom-provisioning/isOperational])
+    (:invariant "A CustodyRecord is only isVerified=true when validationDigest matches the computed digest of the source artifact.")
+    (:meaning "Ensures that every artifact transfer is recorded with a verifiable SHA-256 digest."))
+
+  (class :telecom-provisioning/ServiceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :telecom-provisioning/entityId)
+    (:required [:telecom-provisioning/entityId :telecom-provisioning/orderType :telecom-provisioning/requestedTimestamp :telecom-provisioning/completionTimestamp :telecom-provisioning/isFulfilled :telecom-provisioning/priorityLevel])
+    (:invariant "A task with executionMode=VALIDATE_ONLY must never modify downstream state; retryCount must not exceed 3.")
+    (:meaning "Controls the execution mode and retry semantics of provisioning tasks."))
 
   (class :telecom-provisioning/ProvisioningTask
     (:extends [:kotoba/Resource])
-    (:implements [:telecom-provisioning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :telecom-provisioning/entityId)
-    (:required [:telecom-provisioning/entityId :telecom-provisioning/taskType :telecom-provisioning/status :telecom-provisioning/startedTimestamp :telecom-provisioning/finishedTimestamp :telecom-provisioning/retryCount :telecom-provisioning/isCompleted])
-    (:invariant "retryCount must be non-negative; finishedTimestamp must be null when isCompleted is false.")
-    (:meaning "Governs the execution lifecycle of provisioning tasks including retry semantics and completion tracking."))
+    (:required [:telecom-provisioning/entityId :telecom-provisioning/taskType :telecom-provisioning/startedTimestamp :telecom-provisioning/completedTimestamp :telecom-provisioning/isCompleted :telecom-provisioning/retryCount])
+    (:invariant "isFulfilled=true only when all linked provisioningTasks have isCompleted=true.")
+    (:meaning "Coordinates the lifecycle of a service order from submission through provisioning task completion."))
 
   (class :telecom-provisioning/CustodyRecord
     (:extends [:kotoba/Resource])
-    (:implements [:telecom-provisioning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :telecom-provisioning/entityId)
-    (:required [:telecom-provisioning/entityId :telecom-provisioning/sourceRepository :telecom-provisioning/sourceCommit :telecom-provisioning/extractionTimestamp :telecom-provisioning/verifiedTimestamp :telecom-provisioning/isVerified])
-    (:invariant "isVerified must be true before any downstream artifact is considered authoritative; extractionTimestamp must precede verifiedTimestamp.")
-    (:meaning "Ensures that custody records accurately reflect the provenance chain from source repository to current state."))
+    (:required [:telecom-provisioning/entityId :telecom-provisioning/sourceSystem :telecom-provisioning/targetSystem :telecom-provisioning/transferTimestamp :telecom-provisioning/isVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable custody chain entry recording the provenance and transfer of a telecom artifact between systems."))
 
   (relation :telecom-provisioning/subscriberHasSimCard
     (:from :telecom-provisioning/Subscriber)
     (:to :telecom-provisioning/SimCard)
     (:foreign-key :telecom-provisioning/entityId))
 
-  (relation :telecom-provisioning/serviceOrderForSubscriber
+  (relation :telecom-provisioning/serviceOrderTriggersProvisioning
     (:from :telecom-provisioning/ServiceOrder)
-    (:to :telecom-provisioning/Subscriber)
+    (:to :telecom-provisioning/ProvisioningTask)
     (:foreign-key :telecom-provisioning/entityId))
 
-  (relation :telecom-provisioning/serviceOrderRequiresResource
-    (:from :telecom-provisioning/ServiceOrder)
+  (relation :telecom-provisioning/provisioningTaskAllocatesResource
+    (:from :telecom-provisioning/ProvisioningTask)
     (:to :telecom-provisioning/NetworkResource)
     (:foreign-key :telecom-provisioning/entityId))
 
-  (relation :telecom-provisioning/provisioningTaskBelongsToOrder
-    (:from :telecom-provisioning/ProvisioningTask)
-    (:to :telecom-provisioning/ServiceOrder)
-    (:foreign-key :telecom-provisioning/entityId))
-
-  (relation :telecom-provisioning/custodyRecordCoversArtifact
+  (relation :telecom-provisioning/custodyRecordTracksArtifact
     (:from :telecom-provisioning/CustodyRecord)
     (:to :telecom-provisioning/ProvisioningTask)
     (:foreign-key :telecom-provisioning/entityId))
+
+  (relation :telecom-provisioning/simCardAssignedToResource
+    (:from :telecom-provisioning/SimCard)
+    (:to :telecom-provisioning/NetworkResource)
+    (:foreign-key :telecom-provisioning/entityId))
+
+  (cross-relation :telecom-provisioning/telecomProvisioningToRepositoryAnchor
+    (:from :telecom-provisioning/Subscriber)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :telecom-provisioning/repositoryAnchorId))
+
+  (cross-relation :telecom-provisioning/telecomProvisioningToCanonicalParent
+    (:from :telecom-provisioning/Subscriber)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :telecom-provisioning/canonicalTargetId))
 
   (action :telecom-provisioning/onboard-subscriber
     (:target :telecom-provisioning/Subscriber)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new subscriber record with PII hashing and credit evaluation, initiating the eTOM Customer Management onboarding flow."))
-
-  (action :telecom-provisioning/activate-sim-card
-    (:target :telecom-provisioning/SimCard)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Activates a SIM card by binding it to a subscriber, assigning MSISDN, and triggering network registration."))
+    (:meaning "Registers a new subscriber in the telecom system, creating the subscriber record and triggering SIM card allocation."))
 
   (action :telecom-provisioning/submit-service-order
     (:target :telecom-provisioning/ServiceOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new service order for a subscriber, validating eligibility and allocating initial network resources."))
+    (:meaning "Creates a new service order for activation, modification, or termination of telecom services."))
 
   (action :telecom-provisioning/allocate-network-resource
     (:target :telecom-provisioning/NetworkResource)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reserves capacity on a network resource for a pending service order, updating allocation counts."))
+    (:meaning "Allocates capacity from a network resource to fulfill a provisioning requirement."))
 
   (action :telecom-provisioning/complete-provisioning-task
     (:target :telecom-provisioning/ProvisioningTask)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a provisioning task as completed, records the finish timestamp, and advances the parent service order."))
+    (:meaning "Marks a provisioning task as completed and records the execution outcome."))
 
   (action :telecom-provisioning/verify-custody-chain
     (:target :telecom-provisioning/CustodyRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs custody verification against the source repository commit to confirm data provenance integrity."))
+    (:meaning "Validates the integrity of a custody chain by checking the validation digest against the source and target systems."))
+
+  (action :telecom-provisioning/activate-sim-card
+    (:target :telecom-provisioning/SimCard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a SIM card and binds it to a subscriber record for service delivery."))
 
 )

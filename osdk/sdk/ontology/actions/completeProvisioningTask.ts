@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeProvisioningTask {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedTimestamp: {
+      displayName: 'CompletedTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,12 +47,6 @@ export namespace completeProvisioningTask {
       nullable: false;
       type: 'string';
     };
-    finishedTimestamp: {
-      displayName: 'FinishedTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -53,6 +59,18 @@ export namespace completeProvisioningTask {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     retryCount: {
       displayName: 'RetryCount';
       multiplicity: false;
@@ -64,12 +82,6 @@ export namespace completeProvisioningTask {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     taskType: {
       displayName: 'TaskType';
@@ -92,9 +104,13 @@ export namespace completeProvisioningTask {
   };
 
   /**
-   * Marks a provisioning task as completed, records the finish timestamp, and advances the parent service order.
+   * Marks a provisioning task as completed and records the execution outcome.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,17 +119,17 @@ export namespace completeProvisioningTask {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly finishedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly startedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly taskType: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace completeProvisioningTask {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a provisioning task as completed, records the finish timestamp, and advances the parent service order.
+     * Marks a provisioning task as completed and records the execution outcome.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeProvisioningTask.Params,
@@ -140,22 +156,24 @@ export namespace completeProvisioningTask {
 }
 
 /**
- * Marks a provisioning task as completed, records the finish timestamp, and advances the parent service order.
+ * Marks a provisioning task as completed and records the execution outcome.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completedTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [finishedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} startedTimestamp
- * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"string">} taskType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace completeProvisioningTask {
 export interface completeProvisioningTask extends ActionDefinition<completeProvisioningTask.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeProvisioningTask';
-    description: 'Marks a provisioning task as completed, records the finish timestamp, and advances the parent service order.';
+    description: 'Marks a provisioning task as completed and records the execution outcome.';
     displayName: 'Complete Provisioning Task';
     modifiedEntities: {
       ProvisioningTask: {

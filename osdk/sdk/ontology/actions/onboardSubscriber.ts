@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace onboardSubscriber {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activeStatus: {
+      displayName: 'ActiveStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    creditScore: {
-      displayName: 'CreditScore';
+    creditBalance: {
+      displayName: 'CreditBalance';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,32 +53,32 @@ export namespace onboardSubscriber {
       nullable: false;
       type: 'string';
     };
-    familyName: {
-      displayName: 'FamilyName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    givenName: {
-      displayName: 'GivenName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    iccid: {
+      displayName: 'Iccid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    msisdn: {
+      displayName: 'Msisdn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    piiHash: {
-      displayName: 'PiiHash';
+    planTier: {
+      displayName: 'PlanTier';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -76,6 +88,12 @@ export namespace onboardSubscriber {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,16 @@ export namespace onboardSubscriber {
   };
 
   /**
-   * Creates a new subscriber record with PII hashing and credit evaluation, initiating the eTOM Customer Management onboarding flow.
+   * Registers a new subscriber in the telecom system, creating the subscriber record and triggering SIM card allocation.
    */
   export interface Params {
+    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly creditScore?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly creditBalance?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +127,19 @@ export namespace onboardSubscriber {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly familyName: ActionParam.PrimitiveType<'string'>;
-
-    readonly givenName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly iccid: ActionParam.PrimitiveType<'string'>;
 
-    readonly piiHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly msisdn: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly planTier?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace onboardSubscriber {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new subscriber record with PII hashing and credit evaluation, initiating the eTOM Customer Management onboarding flow.
+     * Registers a new subscriber in the telecom system, creating the subscriber record and triggering SIM card allocation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: onboardSubscriber.Params,
@@ -140,30 +164,33 @@ export namespace onboardSubscriber {
 }
 
 /**
- * Creates a new subscriber record with PII hashing and credit evaluation, initiating the eTOM Customer Management onboarding flow.
+ * Registers a new subscriber in the telecom system, creating the subscriber record and triggering SIM card allocation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [creditScore]
+ * @param {ActionParam.PrimitiveType<"double">} [creditBalance]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} familyName
- * @param {ActionParam.PrimitiveType<"string">} givenName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} [piiHash]
+ * @param {ActionParam.PrimitiveType<"string">} iccid
+ * @param {ActionParam.PrimitiveType<"string">} msisdn
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [planTier]
  * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface onboardSubscriber extends ActionDefinition<onboardSubscriber.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'onboardSubscriber';
-    description: 'Creates a new subscriber record with PII hashing and credit evaluation, initiating the eTOM Customer Management onboarding flow.';
+    description: 'Registers a new subscriber in the telecom system, creating the subscriber record and triggering SIM card allocation.';
     displayName: 'Onboard Subscriber';
     modifiedEntities: {
       Subscriber: {

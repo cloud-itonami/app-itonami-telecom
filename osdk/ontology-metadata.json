@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-sim-card": {
       "apiName": "activate-sim-card",
-      "description": "Activates a SIM card by binding it to a subscriber, assigning MSISDN, and triggering network registration.",
+      "description": "Activates a SIM card and binds it to a subscriber record for service delivery.",
       "displayName": "Activate SIM Card",
       "operations": [
         {
@@ -18,6 +18,24 @@
           "description": "",
           "displayName": "ActivationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "batchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BatchId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -127,21 +145,30 @@
           "required": true,
           "typeClasses": []
         },
-        "isActivated": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActivated",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "msisdn": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Msisdn",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "allocate-network-resource": {
       "apiName": "allocate-network-resource",
-      "description": "Reserves capacity on a network resource for a pending service order, updating allocation counts.",
+      "description": "Allocates capacity from a network resource to fulfill a provisioning requirement.",
       "displayName": "Allocate Network Resource",
       "operations": [
         {
@@ -184,6 +211,15 @@
           },
           "description": "",
           "displayName": "AllocatedUnits",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -194,15 +230,6 @@
           "description": "",
           "displayName": "CapacityUnits",
           "required": true,
-          "typeClasses": []
-        },
-        "commissionedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CommissionedTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -303,13 +330,31 @@
           "required": false,
           "typeClasses": []
         },
-        "locationCode": {
+        "lastAllocationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastAllocationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LocationCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "resourceType": {
@@ -345,7 +390,7 @@
     },
     "complete-provisioning-task": {
       "apiName": "complete-provisioning-task",
-      "description": "Marks a provisioning task as completed, records the finish timestamp, and advances the parent service order.",
+      "description": "Marks a provisioning task as completed and records the execution outcome.",
       "displayName": "Complete Provisioning Task",
       "operations": [
         {
@@ -354,6 +399,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -407,15 +470,6 @@
               }
             }
           }
-        },
-        "finishedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FinishedTimestamp",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -461,6 +515,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "retryCount": {
           "dataType": {
             "type": "integer"
@@ -476,15 +548,6 @@
           },
           "description": "",
           "displayName": "StartedTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -521,7 +584,7 @@
     },
     "onboard-subscriber": {
       "apiName": "onboard-subscriber",
-      "description": "Creates a new subscriber record with PII hashing and credit evaluation, initiating the eTOM Customer Management onboarding flow.",
+      "description": "Registers a new subscriber in the telecom system, creating the subscriber record and triggering SIM card allocation.",
       "displayName": "Onboard Subscriber",
       "operations": [
         {
@@ -530,6 +593,24 @@
         }
       ],
       "parameters": {
+        "activeStatus": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -539,12 +620,12 @@
           "required": true,
           "typeClasses": []
         },
-        "creditScore": {
+        "creditBalance": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CreditScore",
+          "displayName": "CreditBalance",
           "required": false,
           "typeClasses": []
         },
@@ -593,24 +674,6 @@
             }
           }
         },
-        "familyName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FamilyName",
-          "required": true,
-          "typeClasses": []
-        },
-        "givenName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GivenName",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -646,21 +709,39 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "piiHash": {
+        "iccid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PiiHash",
+          "displayName": "Iccid",
+          "required": true,
+          "typeClasses": []
+        },
+        "msisdn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Msisdn",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanTier",
           "required": false,
           "typeClasses": []
         },
@@ -671,6 +752,15 @@
           "description": "",
           "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,7 +787,7 @@
     },
     "submit-service-order": {
       "apiName": "submit-service-order",
-      "description": "Creates a new service order for a subscriber, validating eligibility and allocating initial network resources.",
+      "description": "Creates a new service order for activation, modification, or termination of telecom services.",
       "displayName": "Submit Service Order",
       "operations": [
         {
@@ -706,13 +796,22 @@
         }
       ],
       "parameters": {
-        "completedTimestamp": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletedTimestamp",
-          "required": false,
+          "displayName": "CompletionTimestamp",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -813,6 +912,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "orderType": {
           "dataType": {
             "type": "string"
@@ -822,30 +930,30 @@
           "required": true,
           "typeClasses": []
         },
-        "priority": {
+        "priorityLevel": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "Priority",
+          "displayName": "PriorityLevel",
           "required": false,
           "typeClasses": []
         },
-        "requestedService": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequestedService",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "submittedTimestamp": {
+        "requestedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmittedTimestamp",
+          "displayName": "RequestedTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -873,7 +981,7 @@
     },
     "verify-custody-chain": {
       "apiName": "verify-custody-chain",
-      "description": "Runs custody verification against the source repository commit to confirm data provenance integrity.",
+      "description": "Validates the integrity of a custody chain by checking the validation digest against the source and target systems.",
       "displayName": "Verify Custody Chain",
       "operations": [
         {
@@ -882,6 +990,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -936,15 +1053,6 @@
             }
           }
         },
-        "extractionTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExtractionTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -989,21 +1097,48 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceCommit": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceCommit",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceSystem": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceSystem",
           "required": true,
           "typeClasses": []
         },
-        "sourceRepository": {
+        "targetSystem": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceRepository",
+          "displayName": "TargetSystem",
+          "required": true,
+          "typeClasses": []
+        },
+        "transferTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TransferTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -1024,15 +1159,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verifiedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerifiedTimestamp",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-custody-chain",
@@ -1041,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-telecom under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CustodyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,10 +1278,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredTasks",
+          "apiName": "trackedTasks",
           "cardinality": "MANY",
-          "displayName": "coveredTasks",
-          "linkTypeRid": "ri.CustodyRecord.custody-record-covers-artifact.ProvisioningTask",
+          "displayName": "trackedTasks",
+          "linkTypeRid": "ri.CustodyRecord.custody-record-tracks-artifact.ProvisioningTask",
           "objectTypeApiName": "ProvisioningTask",
           "status": "ACTIVE"
         }
@@ -1172,7 +1290,7 @@
         "aliases": [],
         "apiName": "CustodyRecord",
         "datasources": [],
-        "description": "An immutable record of data provenance and custody chain for migration and compliance verification.",
+        "description": "An immutable custody chain entry recording the provenance and transfer of a telecom artifact between systems.",
         "displayName": "Custody Record",
         "icon": {
           "color": "#2D72D2",
@@ -1182,6 +1300,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CustodyRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1230,18 +1360,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "extractionTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExtractionTimestamp",
-            "rid": "ri.CustodyRecord.extractionTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1266,24 +1384,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceCommit": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceCommit",
-            "rid": "ri.CustodyRecord.sourceCommit",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CustodyRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceRepository": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceRepository",
-            "rid": "ri.CustodyRecord.sourceRepository",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CustodyRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceSystem": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceSystem",
+            "rid": "ri.CustodyRecord.sourceSystem",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSystem": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSystem",
+            "rid": "ri.CustodyRecord.targetSystem",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TransferTimestamp",
+            "rid": "ri.CustodyRecord.transferTimestamp",
             "status": {
               "type": "active"
             },
@@ -1313,18 +1467,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedTimestamp",
-            "rid": "ri.CustodyRecord.verifiedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CustodyRecord",
@@ -1336,7 +1478,7 @@
     "NetworkResource": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1345,12 +1487,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "serviceOrder",
+          "apiName": "provisioningTask",
           "cardinality": "ONE",
-          "displayName": "serviceOrder",
+          "displayName": "provisioningTask",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceOrder.service-order-requires-resource.NetworkResource",
-          "objectTypeApiName": "ServiceOrder",
+          "linkTypeRid": "ri.ProvisioningTask.provisioning-task-allocates-resource.NetworkResource",
+          "objectTypeApiName": "ProvisioningTask",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "simCard",
+          "cardinality": "ONE",
+          "displayName": "simCard",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SimCard.sim-card-assigned-to-resource.NetworkResource",
+          "objectTypeApiName": "SimCard",
           "status": "ACTIVE"
         }
       ],
@@ -1358,7 +1509,7 @@
         "aliases": [],
         "apiName": "NetworkResource",
         "datasources": [],
-        "description": "A physical or logical network resource such as RAN equipment, spectrum allocation, or inventory item.",
+        "description": "A network resource (RAN element, spectrum allocation, or inventory item) managed under the Phase 2 resource domain.",
         "displayName": "Network Resource",
         "icon": {
           "color": "#2D72D2",
@@ -1380,24 +1531,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capacityUnits": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CapacityUnits",
-            "rid": "ri.NetworkResource.capacityUnits",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NetworkResource.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "commissionedTimestamp": {
+          "capacityUnits": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "CommissionedTimestamp",
-            "rid": "ri.NetworkResource.commissionedTimestamp",
+            "displayName": "CapacityUnits",
+            "rid": "ri.NetworkResource.capacityUnits",
             "status": {
               "type": "active"
             },
@@ -1476,12 +1627,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "locationCode": {
+          "lastAllocationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastAllocationTimestamp",
+            "rid": "ri.NetworkResource.lastAllocationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LocationCode",
-            "rid": "ri.NetworkResource.locationCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NetworkResource.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NetworkResource.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1534,7 +1709,7 @@
     "ProvisioningTask": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1543,11 +1718,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "tasks",
-          "cardinality": "MANY",
-          "displayName": "tasks",
-          "linkTypeRid": "ri.ProvisioningTask.provisioning-task-belongs-to-order.ServiceOrder",
+          "apiName": "serviceOrder",
+          "cardinality": "ONE",
+          "displayName": "serviceOrder",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ServiceOrder.service-order-triggers-provisioning.ProvisioningTask",
           "objectTypeApiName": "ServiceOrder",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "allocatedResources",
+          "cardinality": "MANY",
+          "displayName": "allocatedResources",
+          "linkTypeRid": "ri.ProvisioningTask.provisioning-task-allocates-resource.NetworkResource",
+          "objectTypeApiName": "NetworkResource",
           "status": "ACTIVE"
         },
         {
@@ -1555,7 +1739,7 @@
           "cardinality": "ONE",
           "displayName": "custodyRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CustodyRecord.custody-record-covers-artifact.ProvisioningTask",
+          "linkTypeRid": "ri.CustodyRecord.custody-record-tracks-artifact.ProvisioningTask",
           "objectTypeApiName": "CustodyRecord",
           "status": "ACTIVE"
         }
@@ -1564,7 +1748,7 @@
         "aliases": [],
         "apiName": "ProvisioningTask",
         "datasources": [],
-        "description": "A discrete unit of work within the provisioning pipeline, corresponding to one of the eight eTOM task types.",
+        "description": "A discrete provisioning task executed by the Python worker, corresponding to one of the 8 eTOM task types.",
         "displayName": "Provisioning Task",
         "icon": {
           "color": "#2D72D2",
@@ -1574,6 +1758,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvisioningTask.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedTimestamp",
+            "rid": "ri.ProvisioningTask.completedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1622,18 +1830,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "finishedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FinishedTimestamp",
-            "rid": "ri.ProvisioningTask.finishedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1658,6 +1854,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvisioningTask.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvisioningTask.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "retryCount": {
             "dataType": {
               "type": "integer"
@@ -1676,18 +1896,6 @@
             },
             "displayName": "StartedTimestamp",
             "rid": "ri.ProvisioningTask.startedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.ProvisioningTask.status",
             "status": {
               "type": "active"
             },
@@ -1740,7 +1948,7 @@
     "ServiceOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1749,27 +1957,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "serviceOrders",
+          "apiName": "provisioningTasks",
           "cardinality": "MANY",
-          "displayName": "serviceOrders",
-          "linkTypeRid": "ri.ServiceOrder.service-order-for-subscriber.Subscriber",
-          "objectTypeApiName": "Subscriber",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "requiredResources",
-          "cardinality": "MANY",
-          "displayName": "requiredResources",
-          "linkTypeRid": "ri.ServiceOrder.service-order-requires-resource.NetworkResource",
-          "objectTypeApiName": "NetworkResource",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "serviceOrder",
-          "cardinality": "ONE",
-          "displayName": "serviceOrder",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProvisioningTask.provisioning-task-belongs-to-order.ServiceOrder",
+          "displayName": "provisioningTasks",
+          "linkTypeRid": "ri.ServiceOrder.service-order-triggers-provisioning.ProvisioningTask",
           "objectTypeApiName": "ProvisioningTask",
           "status": "ACTIVE"
         }
@@ -1778,7 +1969,7 @@
         "aliases": [],
         "apiName": "ServiceOrder",
         "datasources": [],
-        "description": "A provisioning order that tracks the lifecycle of a service request from submission to completion.",
+        "description": "A service order representing a customer request for telecom service activation, modification, or termination.",
         "displayName": "Service Order",
         "icon": {
           "color": "#2D72D2",
@@ -1788,12 +1979,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedTimestamp": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CompletedTimestamp",
-            "rid": "ri.ServiceOrder.completedTimestamp",
+            "displayName": "CompletionTimestamp",
+            "rid": "ri.ServiceOrder.completionTimestamp",
             "status": {
               "type": "active"
             },
@@ -1872,6 +2075,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "orderType": {
             "dataType": {
               "type": "string"
@@ -1884,36 +2099,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priority": {
+          "priorityLevel": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "Priority",
-            "rid": "ri.ServiceOrder.priority",
+            "displayName": "PriorityLevel",
+            "rid": "ri.ServiceOrder.priorityLevel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedService": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequestedService",
-            "rid": "ri.ServiceOrder.requestedService",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedTimestamp": {
+          "requestedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SubmittedTimestamp",
-            "rid": "ri.ServiceOrder.submittedTimestamp",
+            "displayName": "RequestedTimestamp",
+            "rid": "ri.ServiceOrder.requestedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1954,7 +2169,7 @@
     "SimCard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1970,13 +2185,21 @@
           "linkTypeRid": "ri.Subscriber.subscriber-has-sim-card.SimCard",
           "objectTypeApiName": "Subscriber",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "assignedResources",
+          "cardinality": "MANY",
+          "displayName": "assignedResources",
+          "linkTypeRid": "ri.SimCard.sim-card-assigned-to-resource.NetworkResource",
+          "objectTypeApiName": "NetworkResource",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "SimCard",
         "datasources": [],
-        "description": "A physical or eSIM card issued to a subscriber for network authentication and service access.",
+        "description": "A physical or eSIM card managed through the telecom provisioning pipeline, tracked from allocation through activation.",
         "displayName": "SIM Card",
         "icon": {
           "color": "#2D72D2",
@@ -1992,6 +2215,30 @@
             },
             "displayName": "ActivationTimestamp",
             "rid": "ri.SimCard.activationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "batchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BatchId",
+            "rid": "ri.SimCard.batchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SimCard.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2082,24 +2329,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActivated": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActivated",
-            "rid": "ri.SimCard.isActivated",
+            "displayName": "IsActive",
+            "rid": "ri.SimCard.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "msisdn": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Msisdn",
-            "rid": "ri.SimCard.msisdn",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SimCard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SimCard.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2140,7 +2399,7 @@
     "Subscriber": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2157,12 +2416,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "subscriber",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "subscriber",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceOrder.service-order-for-subscriber.Subscriber",
-          "objectTypeApiName": "ServiceOrder",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.telecom-provisioning-to-repository-anchor.Subscriber",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.telecom-provisioning-to-canonical-parent.Subscriber",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2170,7 +2438,7 @@
         "aliases": [],
         "apiName": "Subscriber",
         "datasources": [],
-        "description": "An individual or entity contracted for telecommunications services under eTOM Customer Management.",
+        "description": "A telecom subscriber registered in the eTOM Customer domain, representing an individual or entity with active service entitlements.",
         "displayName": "Subscriber",
         "icon": {
           "color": "#2D72D2",
@@ -2180,6 +2448,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeStatus": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveStatus",
+            "rid": "ri.Subscriber.activeStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Subscriber.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2192,12 +2484,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "creditScore": {
+          "creditBalance": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "CreditScore",
-            "rid": "ri.Subscriber.creditScore",
+            "displayName": "CreditBalance",
+            "rid": "ri.Subscriber.creditBalance",
             "status": {
               "type": "active"
             },
@@ -2240,30 +2532,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "familyName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FamilyName",
-            "rid": "ri.Subscriber.familyName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "givenName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GivenName",
-            "rid": "ri.Subscriber.givenName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2276,24 +2544,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "iccid": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.Subscriber.isActive",
+            "displayName": "Iccid",
+            "rid": "ri.Subscriber.iccid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "piiHash": {
+          "msisdn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PiiHash",
-            "rid": "ri.Subscriber.piiHash",
+            "displayName": "Msisdn",
+            "rid": "ri.Subscriber.msisdn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Subscriber.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlanTier",
+            "rid": "ri.Subscriber.planTier",
             "status": {
               "type": "active"
             },
@@ -2306,6 +2598,18 @@
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.Subscriber.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Subscriber.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2342,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "telecomProvisioningGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "telecomProvisioningGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.telecom-provisioning-to-repository-anchor.Subscriber",
+          "objectTypeApiName": "Subscriber",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "telecomProvisioningDomainItems",
+          "cardinality": "MANY",
+          "displayName": "telecomProvisioningDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.telecom-provisioning-to-canonical-parent.Subscriber",
+          "objectTypeApiName": "Subscriber",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTelecom",
-    "description": "Ontology for eTOM Customer and Service Provisioning workflows covering subscriber onboarding, SIM activation, service order lifecycle, and network resource allocation.",
+    "description": "Domain ontology for telecom subscriber lifecycle, SIM card management, network resource allocation, service order tracking, provisioning task execution, and custody chain verification.",
     "displayName": "Telecom Service Provisioning Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-telecom-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

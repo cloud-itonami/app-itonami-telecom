@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitServiceOrder {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedTimestamp: {
-      displayName: 'CompletedTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    completionTimestamp: {
+      displayName: 'CompletionTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -53,26 +59,32 @@ export namespace submitServiceOrder {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     orderType: {
       displayName: 'OrderType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    priority: {
-      displayName: 'Priority';
+    priorityLevel: {
+      displayName: 'PriorityLevel';
       multiplicity: false;
       nullable: true;
       type: 'integer';
     };
-    requestedService: {
-      displayName: 'RequestedService';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    submittedTimestamp: {
-      displayName: 'SubmittedTimestamp';
+    requestedTimestamp: {
+      displayName: 'RequestedTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -92,10 +104,12 @@ export namespace submitServiceOrder {
   };
 
   /**
-   * Creates a new service order for a subscriber, validating eligibility and allocating initial network resources.
+   * Creates a new service order for activation, modification, or termination of telecom services.
    */
   export interface Params {
-    readonly completedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +123,15 @@ export namespace submitServiceOrder {
 
     readonly isFulfilled?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly orderType: ActionParam.PrimitiveType<'string'>;
 
-    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly priorityLevel?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly requestedService: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly requestedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace submitServiceOrder {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new service order for a subscriber, validating eligibility and allocating initial network resources.
+     * Creates a new service order for activation, modification, or termination of telecom services.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitServiceOrder.Params,
@@ -140,30 +156,32 @@ export namespace submitServiceOrder {
 }
 
 /**
- * Creates a new service order for a subscriber, validating eligibility and allocating initial network resources.
+ * Creates a new service order for activation, modification, or termination of telecom services.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completionTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isFulfilled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} orderType
- * @param {ActionParam.PrimitiveType<"integer">} [priority]
- * @param {ActionParam.PrimitiveType<"string">} requestedService
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedTimestamp
+ * @param {ActionParam.PrimitiveType<"integer">} [priorityLevel]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} requestedTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitServiceOrder extends ActionDefinition<submitServiceOrder.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitServiceOrder';
-    description: 'Creates a new service order for a subscriber, validating eligibility and allocating initial network resources.';
+    description: 'Creates a new service order for activation, modification, or termination of telecom services.';
     displayName: 'Submit Service Order';
     modifiedEntities: {
       ServiceOrder: {

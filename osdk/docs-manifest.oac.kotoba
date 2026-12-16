@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-telecom
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.telecomprovisioning.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-telecom")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5257)
+    (:md/sha256 "4b473935949daa86382ee7cc1758d6799eb88cee5f41344b5f5cea5cb58460d7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/PHASE2-DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 4811)
+    (:md/sha256 "b9c8f0884ca6b9bed9ce6eb7d78b9091830af80e18b441b23d6afeb7f924ee9b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 16025)
+    (:md/sha256 "98397a42bbc51532f1c79b6b89852cce64aec52e6b3fb5bec1ba2c5f5f0a5de7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1871)
+    (:md/sha256 "f50b28012264e784b4cc96da4e31fb25760ca47a0c55f6a364ae1f458b022b77"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/profiles/tsuushin/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2598)
+    (:md/sha256 "87ab89806760cd1572d22874caa3b6cf4ec4b9fb2c1c1eb6e9dfe9cd5876fecb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "worker/python/README.md")
+    (:md/role :readme)
+    (:md/bytes 1911)
+    (:md/sha256 "516231d26a8526dca82d57669907f965215b1bbbe0c5574913eee2d2a3a3730e"))
+
+)

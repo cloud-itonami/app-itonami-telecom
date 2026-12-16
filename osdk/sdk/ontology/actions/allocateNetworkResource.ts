@@ -14,20 +14,20 @@ export namespace allocateNetworkResource {
     allocatedUnits: {
       displayName: 'AllocatedUnits';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     capacityUnits: {
       displayName: 'CapacityUnits';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    commissionedTimestamp: {
-      displayName: 'CommissionedTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -65,10 +65,22 @@ export namespace allocateNetworkResource {
       nullable: true;
       type: 'boolean';
     };
-    locationCode: {
-      displayName: 'LocationCode';
+    lastAllocationTimestamp: {
+      displayName: 'LastAllocationTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     resourceType: {
@@ -92,14 +104,14 @@ export namespace allocateNetworkResource {
   };
 
   /**
-   * Reserves capacity on a network resource for a pending service order, updating allocation counts.
+   * Allocates capacity from a network resource to fulfill a provisioning requirement.
    */
   export interface Params {
-    readonly allocatedUnits?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly allocatedUnits: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly capacityUnits: ActionParam.PrimitiveType<'integer'>;
-
-    readonly commissionedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,7 +125,11 @@ export namespace allocateNetworkResource {
 
     readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly locationCode: ActionParam.PrimitiveType<'string'>;
+    readonly lastAllocationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resourceType: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace allocateNetworkResource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reserves capacity on a network resource for a pending service order, updating allocation counts.
+     * Allocates capacity from a network resource to fulfill a provisioning requirement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: allocateNetworkResource.Params,
@@ -140,22 +156,24 @@ export namespace allocateNetworkResource {
 }
 
 /**
- * Reserves capacity on a network resource for a pending service order, updating allocation counts.
+ * Allocates capacity from a network resource to fulfill a provisioning requirement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [allocatedUnits]
+ * @param {ActionParam.PrimitiveType<"integer">} allocatedUnits
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} capacityUnits
- * @param {ActionParam.PrimitiveType<"timestamp">} [commissionedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"string">} locationCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAllocationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} resourceType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace allocateNetworkResource {
 export interface allocateNetworkResource extends ActionDefinition<allocateNetworkResource.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'allocateNetworkResource';
-    description: 'Reserves capacity on a network resource for a pending service order, updating allocation counts.';
+    description: 'Allocates capacity from a network resource to fulfill a provisioning requirement.';
     displayName: 'Allocate Network Resource';
     modifiedEntities: {
       NetworkResource: {
