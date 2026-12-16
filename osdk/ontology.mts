@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-telecom under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objSubscriber = defineObject({
   apiName: "Subscriber",
   displayName: "Subscriber",
   pluralDisplayName: "Subscribers",
-  description: "An individual or entity contracted for telecommunications services under eTOM Customer Management.",
+  description: "A telecom subscriber registered in the eTOM Customer domain, representing an individual or entity with active service entitlements.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    givenName: str(),
-    familyName: str(),
+    msisdn: str(),
+    iccid: str(),
     registrationTimestamp: ts(),
-    piiHash: str(),
-    creditScore: int(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activeStatus: bool(),
+    planTier: str(),
+    creditBalance: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +156,7 @@ export const objSimCard = defineObject({
   apiName: "SimCard",
   displayName: "SIM Card",
   pluralDisplayName: "SIM Cards",
-  description: "A physical or eSIM card issued to a subscriber for network authentication and service access.",
+  description: "A physical or eSIM card managed through the telecom provisioning pipeline, tracked from allocation through activation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -118,37 +165,15 @@ export const objSimCard = defineObject({
     iccid: str(),
     imsi: str(),
     activationTimestamp: ts(),
-    msisdn: str(),
-    isActivated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objServiceOrder = defineObject({
-  apiName: "ServiceOrder",
-  displayName: "Service Order",
-  pluralDisplayName: "Service Orders",
-  description: "A provisioning order that tracks the lifecycle of a service request from submission to completion.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    orderType: str(),
-    requestedService: str(),
-    submittedTimestamp: ts(),
-    completedTimestamp: ts(),
-    priority: int(),
-    isFulfilled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    batchId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,22 +183,51 @@ export const objNetworkResource = defineObject({
   apiName: "NetworkResource",
   displayName: "Network Resource",
   pluralDisplayName: "Network Resources",
-  description: "A physical or logical network resource such as RAN equipment, spectrum allocation, or inventory item.",
+  description: "A network resource (RAN element, spectrum allocation, or inventory item) managed under the Phase 2 resource domain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     resourceType: str(),
-    locationCode: str(),
     capacityUnits: int(),
     allocatedUnits: int(),
-    commissionedTimestamp: ts(),
+    lastAllocationTimestamp: ts(),
     isOperational: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objServiceOrder = defineObject({
+  apiName: "ServiceOrder",
+  displayName: "Service Order",
+  pluralDisplayName: "Service Orders",
+  description: "A service order representing a customer request for telecom service activation, modification, or termination.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    orderType: str(),
+    requestedTimestamp: ts(),
+    completionTimestamp: ts(),
+    isFulfilled: bool(),
+    priorityLevel: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +237,24 @@ export const objProvisioningTask = defineObject({
   apiName: "ProvisioningTask",
   displayName: "Provisioning Task",
   pluralDisplayName: "Provisioning Tasks",
-  description: "A discrete unit of work within the provisioning pipeline, corresponding to one of the eight eTOM task types.",
+  description: "A discrete provisioning task executed by the Python worker, corresponding to one of the 8 eTOM task types.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     taskType: str(),
-    status: str(),
     startedTimestamp: ts(),
-    finishedTimestamp: ts(),
-    retryCount: int(),
+    completedTimestamp: ts(),
     isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    retryCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,21 +264,23 @@ export const objCustodyRecord = defineObject({
   apiName: "CustodyRecord",
   displayName: "Custody Record",
   pluralDisplayName: "Custody Records",
-  description: "An immutable record of data provenance and custody chain for migration and compliance verification.",
+  description: "An immutable custody chain entry recording the provenance and transfer of a telecom artifact between systems.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sourceRepository: str(),
-    sourceCommit: str(),
-    extractionTimestamp: ts(),
-    verifiedTimestamp: ts(),
+    sourceSystem: str(),
+    targetSystem: str(),
+    transferTimestamp: ts(),
     isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -251,83 +309,60 @@ export const linkSubscriberHasSimCard = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkServiceOrderForSubscriber = defineLink({
-  apiName: "serviceOrderForSubscriber",
+export const linkServiceOrderTriggersProvisioning = defineLink({
+  apiName: "serviceOrderTriggersProvisioning",
   one: {
     object: objServiceOrder,
     metadata: {
-      apiName: "serviceOrders",
-      displayName: "serviceOrders",
-      pluralDisplayName: "serviceOrders",
+      apiName: "provisioningTasks",
+      displayName: "provisioningTasks",
+      pluralDisplayName: "provisioningTasks",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSubscriber,
+    object: objProvisioningTask,
     metadata: {
-      apiName: "subscriber",
-      displayName: "subscriber",
-      pluralDisplayName: "subscriber",
+      apiName: "serviceOrder",
+      displayName: "serviceOrder",
+      pluralDisplayName: "serviceOrder",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkServiceOrderRequiresResource = defineLink({
-  apiName: "serviceOrderRequiresResource",
+export const linkProvisioningTaskAllocatesResource = defineLink({
+  apiName: "provisioningTaskAllocatesResource",
   one: {
-    object: objServiceOrder,
+    object: objProvisioningTask,
     metadata: {
-      apiName: "requiredResources",
-      displayName: "requiredResources",
-      pluralDisplayName: "requiredResources",
+      apiName: "allocatedResources",
+      displayName: "allocatedResources",
+      pluralDisplayName: "allocatedResources",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objNetworkResource,
     metadata: {
-      apiName: "serviceOrder",
-      displayName: "serviceOrder",
-      pluralDisplayName: "serviceOrder",
+      apiName: "provisioningTask",
+      displayName: "provisioningTask",
+      pluralDisplayName: "provisioningTask",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProvisioningTaskBelongsToOrder = defineLink({
-  apiName: "provisioningTaskBelongsToOrder",
-  one: {
-    object: objProvisioningTask,
-    metadata: {
-      apiName: "tasks",
-      displayName: "tasks",
-      pluralDisplayName: "tasks",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objServiceOrder,
-    metadata: {
-      apiName: "serviceOrder",
-      displayName: "serviceOrder",
-      pluralDisplayName: "serviceOrder",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCustodyRecordCoversArtifact = defineLink({
-  apiName: "custodyRecordCoversArtifact",
+export const linkCustodyRecordTracksArtifact = defineLink({
+  apiName: "custodyRecordTracksArtifact",
   one: {
     object: objCustodyRecord,
     metadata: {
-      apiName: "coveredTasks",
-      displayName: "coveredTasks",
-      pluralDisplayName: "coveredTasks",
+      apiName: "trackedTasks",
+      displayName: "trackedTasks",
+      pluralDisplayName: "trackedTasks",
       visibility: "NORMAL",
     },
   },
@@ -343,36 +378,86 @@ export const linkCustodyRecordCoversArtifact = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkSimCardAssignedToResource = defineLink({
+  apiName: "simCardAssignedToResource",
+  one: {
+    object: objSimCard,
+    metadata: {
+      apiName: "assignedResources",
+      displayName: "assignedResources",
+      pluralDisplayName: "assignedResources",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objNetworkResource,
+    metadata: {
+      apiName: "simCard",
+      displayName: "simCard",
+      pluralDisplayName: "simCard",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "telecomProvisioningToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "telecomProvisioningGovernedRecords",
+      displayName: "telecomProvisioningGovernedRecords",
+      pluralDisplayName: "telecomProvisioningGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubscriber,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "telecomProvisioningToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "telecomProvisioningDomainItems",
+      displayName: "telecomProvisioningDomainItems",
+      pluralDisplayName: "telecomProvisioningDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubscriber,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionOnboardSubscriber = defineCreateObjectAction({
   objectType: objSubscriber,
   apiName: "onboard-subscriber",
   displayName: "Onboard Subscriber",
-  description: "Creates a new subscriber record with PII hashing and credit evaluation, initiating the eTOM Customer Management onboarding flow.",
+  description: "Registers a new subscriber in the telecom system, creating the subscriber record and triggering SIM card allocation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    givenName: reqStr(),
-    familyName: reqStr(),
-    registrationTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateSimCard = defineCreateObjectAction({
-  objectType: objSimCard,
-  apiName: "activate-sim-card",
-  displayName: "Activate SIM Card",
-  description: "Activates a SIM card by binding it to a subscriber, assigning MSISDN, and triggering network registration.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
+    msisdn: reqStr(),
     iccid: reqStr(),
-    imsi: reqStr(),
-    activationTimestamp: reqTs(),
+    registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -385,13 +470,13 @@ export const actionSubmitServiceOrder = defineCreateObjectAction({
   objectType: objServiceOrder,
   apiName: "submit-service-order",
   displayName: "Submit Service Order",
-  description: "Creates a new service order for a subscriber, validating eligibility and allocating initial network resources.",
+  description: "Creates a new service order for activation, modification, or termination of telecom services.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     orderType: reqStr(),
-    requestedService: reqStr(),
-    submittedTimestamp: reqTs(),
+    requestedTimestamp: reqTs(),
+    completionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -404,13 +489,13 @@ export const actionAllocateNetworkResource = defineCreateObjectAction({
   objectType: objNetworkResource,
   apiName: "allocate-network-resource",
   displayName: "Allocate Network Resource",
-  description: "Reserves capacity on a network resource for a pending service order, updating allocation counts.",
+  description: "Allocates capacity from a network resource to fulfill a provisioning requirement.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     resourceType: reqStr(),
-    locationCode: reqStr(),
     capacityUnits: reqInt(),
+    allocatedUnits: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,13 +508,13 @@ export const actionCompleteProvisioningTask = defineCreateObjectAction({
   objectType: objProvisioningTask,
   apiName: "complete-provisioning-task",
   displayName: "Complete Provisioning Task",
-  description: "Marks a provisioning task as completed, records the finish timestamp, and advances the parent service order.",
+  description: "Marks a provisioning task as completed and records the execution outcome.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     taskType: reqStr(),
-    status: reqStr(),
     startedTimestamp: reqTs(),
+    completedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -442,13 +527,32 @@ export const actionVerifyCustodyChain = defineCreateObjectAction({
   objectType: objCustodyRecord,
   apiName: "verify-custody-chain",
   displayName: "Verify Custody Chain",
-  description: "Runs custody verification against the source repository commit to confirm data provenance integrity.",
+  description: "Validates the integrity of a custody chain by checking the validation digest against the source and target systems.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceRepository: reqStr(),
-    sourceCommit: reqStr(),
-    extractionTimestamp: reqTs(),
+    sourceSystem: reqStr(),
+    targetSystem: reqStr(),
+    transferTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateSimCard = defineCreateObjectAction({
+  objectType: objSimCard,
+  apiName: "activate-sim-card",
+  displayName: "Activate SIM Card",
+  description: "Activates a SIM card and binds it to a subscriber record for service delivery.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    iccid: reqStr(),
+    imsi: reqStr(),
+    activationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

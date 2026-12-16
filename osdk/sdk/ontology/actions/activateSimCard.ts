@@ -17,6 +17,18 @@ export namespace activateSimCard {
       nullable: false;
       type: 'timestamp';
     };
+    batchId: {
+      displayName: 'BatchId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,14 +71,20 @@ export namespace activateSimCard {
       nullable: false;
       type: 'string';
     };
-    isActivated: {
-      displayName: 'IsActivated';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    msisdn: {
-      displayName: 'Msisdn';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +104,14 @@ export namespace activateSimCard {
   };
 
   /**
-   * Activates a SIM card by binding it to a subscriber, assigning MSISDN, and triggering network registration.
+   * Activates a SIM card and binds it to a subscriber record for service delivery.
    */
   export interface Params {
     readonly activationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly batchId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +127,11 @@ export namespace activateSimCard {
 
     readonly imsi: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActivated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly msisdn?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace activateSimCard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a SIM card by binding it to a subscriber, assigning MSISDN, and triggering network registration.
+     * Activates a SIM card and binds it to a subscriber record for service delivery.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateSimCard.Params,
@@ -132,13 +156,15 @@ export namespace activateSimCard {
 }
 
 /**
- * Activates a SIM card by binding it to a subscriber, assigning MSISDN, and triggering network registration.
+ * Activates a SIM card and binds it to a subscriber record for service delivery.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} activationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [batchId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -146,15 +172,16 @@ export namespace activateSimCard {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} iccid
  * @param {ActionParam.PrimitiveType<"string">} imsi
- * @param {ActionParam.PrimitiveType<"boolean">} [isActivated]
- * @param {ActionParam.PrimitiveType<"string">} [msisdn]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateSimCard extends ActionDefinition<activateSimCard.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateSimCard';
-    description: 'Activates a SIM card by binding it to a subscriber, assigning MSISDN, and triggering network registration.';
+    description: 'Activates a SIM card and binds it to a subscriber record for service delivery.';
     displayName: 'Activate SIM Card';
     modifiedEntities: {
       SimCard: {

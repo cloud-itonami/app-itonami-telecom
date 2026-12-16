@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceOrder } from './ServiceOrder.js';
+import type { ProvisioningTask } from './ProvisioningTask.js';
+import type { SimCard } from './SimCard.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +19,24 @@ import type {
 export namespace NetworkResource {
   export type PropertyKeys =
     | 'allocatedUnits'
+    | 'canonicalTargetId'
     | 'capacityUnits'
-    | 'commissionedTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOperational'
-    | 'locationCode'
+    | 'lastAllocationTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly serviceOrder: $SingleLinkAccessor<ServiceOrder>;
+    readonly provisioningTask: $SingleLinkAccessor<ProvisioningTask>;
+    readonly simCard: $SingleLinkAccessor<SimCard>;
   }
 
   export interface Props {
@@ -45,15 +49,15 @@ export namespace NetworkResource {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityUnits'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityUnits: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissionedTimestamp'
+     *   display name: 'CapacityUnits'
      */
-    readonly commissionedTimestamp: $PropType['timestamp'] | undefined;
+    readonly capacityUnits: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +97,21 @@ export namespace NetworkResource {
     /**
      *   property status: active
      *
-     *   display name: 'LocationCode'
+     *   display name: 'LastAllocationTimestamp'
      */
-    readonly locationCode: $PropType['string'] | undefined;
+    readonly lastAllocationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface NetworkResource extends $ObjectTypeDefinition {
     strictProps: NetworkResource.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NetworkResource';
-    description: 'A physical or logical network resource such as RAN equipment, spectrum allocation, or inventory item.';
+    description: 'A network resource (RAN element, spectrum allocation, or inventory item) managed under the Phase 2 resource domain.';
     displayName: 'Network Resource';
     icon: {
       type: 'blueprint';
@@ -153,13 +169,14 @@ export interface NetworkResource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      serviceOrder: $ObjectMetadata.Link<ServiceOrder, false>;
+      provisioningTask: $ObjectMetadata.Link<ProvisioningTask, false>;
+      simCard: $ObjectMetadata.Link<SimCard, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +191,15 @@ export interface NetworkResource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityUnits'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissionedTimestamp'
+       *   display name: 'CapacityUnits'
        */
-      commissionedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      capacityUnits: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +239,21 @@ export interface NetworkResource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocationCode'
+       *   display name: 'LastAllocationTimestamp'
        */
-      locationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      lastAllocationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

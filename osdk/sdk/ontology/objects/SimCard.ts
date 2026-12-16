@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Subscriber } from './Subscriber.js';
+import type { NetworkResource } from './NetworkResource.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,8 @@ import type {
 export namespace SimCard {
   export type PropertyKeys =
     | 'activationTimestamp'
+    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,12 +28,14 @@ export namespace SimCard {
     | 'governanceStatus'
     | 'iccid'
     | 'imsi'
-    | 'isActivated'
-    | 'msisdn'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly assignedResources: NetworkResource.ObjectSet;
     readonly subscriber: $SingleLinkAccessor<Subscriber>;
   }
 
@@ -41,6 +46,18 @@ export namespace SimCard {
      *   display name: 'ActivationTimestamp'
      */
     readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BatchId'
+     */
+    readonly batchId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +103,21 @@ export namespace SimCard {
     /**
      *   property status: active
      *
-     *   display name: 'IsActivated'
+     *   display name: 'IsActive'
      */
-    readonly isActivated: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Msisdn'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly msisdn: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface SimCard extends $ObjectTypeDefinition {
     strictProps: SimCard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SimCard';
-    description: 'A physical or eSIM card issued to a subscriber for network authentication and service access.';
+    description: 'A physical or eSIM card managed through the telecom provisioning pipeline, tracked from allocation through activation.';
     displayName: 'SIM Card';
     icon: {
       type: 'blueprint';
@@ -146,12 +169,13 @@ export interface SimCard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      assignedResources: $ObjectMetadata.Link<NetworkResource, true>;
       subscriber: $ObjectMetadata.Link<Subscriber, false>;
     };
     pluralDisplayName: '';
@@ -164,6 +188,18 @@ export interface SimCard extends $ObjectTypeDefinition {
        *   display name: 'ActivationTimestamp'
        */
       activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BatchId'
+       */
+      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +245,21 @@ export interface SimCard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActivated'
+       *   display name: 'IsActive'
        */
-      isActivated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Msisdn'
+       *   display name: 'OntologyVerificationState'
        */
-      msisdn: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

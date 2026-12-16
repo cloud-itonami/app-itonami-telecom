@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceOrder } from './ServiceOrder.js';
+import type { NetworkResource } from './NetworkResource.js';
 import type { CustodyRecord } from './CustodyRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,26 +19,41 @@ import type {
 
 export namespace ProvisioningTask {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'finishedTimestamp'
     | 'governanceStatus'
     | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'retryCount'
     | 'startedTimestamp'
-    | 'status'
     | 'taskType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly allocatedResources: NetworkResource.ObjectSet;
     readonly custodyRecord: $SingleLinkAccessor<CustodyRecord>;
-    readonly tasks: ServiceOrder.ObjectSet;
+    readonly serviceOrder: $SingleLinkAccessor<ServiceOrder>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedTimestamp'
+     */
+    readonly completedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +81,6 @@ export namespace ProvisioningTask {
     /**
      *   property status: active
      *
-     *   display name: 'FinishedTimestamp'
-     */
-    readonly finishedTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -83,6 +93,18 @@ export namespace ProvisioningTask {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RetryCount'
      */
     readonly retryCount: $PropType['integer'] | undefined;
@@ -92,12 +114,6 @@ export namespace ProvisioningTask {
      *   display name: 'StartedTimestamp'
      */
     readonly startedTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +162,7 @@ export interface ProvisioningTask extends $ObjectTypeDefinition {
     strictProps: ProvisioningTask.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProvisioningTask';
-    description: 'A discrete unit of work within the provisioning pipeline, corresponding to one of the eight eTOM task types.';
+    description: 'A discrete provisioning task executed by the Python worker, corresponding to one of the 8 eTOM task types.';
     displayName: 'Provisioning Task';
     icon: {
       type: 'blueprint';
@@ -155,19 +171,32 @@ export interface ProvisioningTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      allocatedResources: $ObjectMetadata.Link<NetworkResource, true>;
       custodyRecord: $ObjectMetadata.Link<CustodyRecord, false>;
-      tasks: $ObjectMetadata.Link<ServiceOrder, true>;
+      serviceOrder: $ObjectMetadata.Link<ServiceOrder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedTimestamp'
+       */
+      completedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +224,6 @@ export interface ProvisioningTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FinishedTimestamp'
-       */
-      finishedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,6 +236,18 @@ export interface ProvisioningTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RetryCount'
        */
       retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -222,12 +257,6 @@ export interface ProvisioningTask extends $ObjectTypeDefinition {
        *   display name: 'StartedTimestamp'
        */
       startedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
